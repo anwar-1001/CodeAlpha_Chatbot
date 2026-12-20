@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeAlpha Chatbot</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#0d1b2a;color:#e8eef4;margin:0;display:flex;justify-content:center}
+  .wrap{width:min(640px,94vw);padding:24px 0}
+  h1{font-size:22px} .sub{color:#9db8cc;margin-top:-8px}
+  #log{background:#13293f;border-radius:14px;padding:16px;height:55vh;overflow:auto}
+  .msg{margin:8px 0;padding:10px 14px;border-radius:14px;max-width:82%;line-height:1.45}
+  .you{background:#0a84c6;margin-left:auto}.bot{background:#1d3a56}
+  form{display:flex;gap:8px;margin-top:12px}
+  input{flex:1;padding:12px;border-radius:10px;border:1px solid #2c4a68;background:#13293f;color:#fff}
+  button{padding:12px 20px;border:0;border-radius:10px;background:#0a84c6;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CodeAlpha Chatbot</h1>
+  <p class="sub">Retrieval-based assistant — ask about cloud, DevOps, Docker, Linux…</p>
+  <div id="log"><div class="msg bot">Hello! How can I help you today?</div></div>
+  <form id="f"><input id="m" placeholder="Type a message…" autocomplete="off"><button>Send</button></form>
+</div>
+<script>
+const log=document.getElementById('log'),f=document.getElementById('f'),m=document.getElementById('m');
+function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+f.addEventListener('submit',async e=>{e.preventDefault();const text=m.value.trim();if(!text)return;
+  add(text,'you');m.value='';
+  const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+  const data=await r.json();add(data.reply,'bot');});
+</script>
+</body>
+</html>
